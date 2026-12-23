@@ -3,6 +3,12 @@
 把昆仑通态 McgsPro 工程（`.MCP`）里的实时数据库变量，一键导出成 Excel / CSV 点表。
 Export tags from a Kunlun Tongtai McgsPro project (`.MCP`) to Excel / CSV in one command.
 
+**[下载 Windows 版 EXE](https://github.com/JohrnyMark/mcgspro-tag-exporter/releases/latest/download/McgsProTagExporter.exe)** · [版本说明与校验值](https://github.com/JohrnyMark/mcgspro-tag-exporter/releases/latest) · [使用方法](#使用--usage)
+
+![McgsPro 变量导出工具，预览 17 个模拟变量及其类型、地址、单位和报警注释](docs/images/gui.jpg)
+
+*图中为模拟数据，设备名和地址仅用于演示表格布局。*
+
 > 状态：早期开发（v0.1）。只读导出，绝不修改原工程。已用 McgsPro 3.5.1.6963 真实工程验证解析（变量存于 System.ObjData 序列化块），欢迎提交其他版本的脱敏样本与反馈。
 > Status: early development (v0.1). Read-only; never modifies your project. Parser verified against a real McgsPro 3.5.1.6963 project (tags live in the System.ObjData serialized blob) — sanitized samples from other versions welcome.
 
@@ -33,14 +39,9 @@ If you commission McgsPro HMIs, you know the pain: dozens to hundreds of tags, h
 
 路线图见 [ROADMAP.md](ROADMAP.md)。后续计划：变量使用情况统计（哪些变量没被画面引用）、与博途变量表比对。更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-<!-- TODO(截图): 在 Windows 上运行 GUI（或打包好的 exe），用脱敏/模拟工程
-     打开后截一张全窗口图，存为 docs/images/gui.png，再取消下面一行的注释。
-     注意截图里不要出现真实客户工程的变量名与地址。 -->
-<!-- ![GUI 界面](docs/images/gui.png) -->
-
 ## 安装 / Install
 
-需要 Python 3.10+。
+Windows 用户可直接使用[单文件程序](https://github.com/JohrnyMark/mcgspro-tag-exporter/releases/latest/download/McgsProTagExporter.exe)，无需安装 Python。以下源码安装方式需要 Python 3.10+。
 
 ```bash
 git clone https://github.com/JohrnyMark/mcgspro-tag-exporter.git
@@ -59,10 +60,10 @@ Excel 输出需要 `openpyxl`（已在依赖中）；只导 CSV 时不需要。
 
 ### 图形界面（推荐给现场工程师）
 
-Windows 用户无需安装 Python。登录 GitHub，打开 [Actions](https://github.com/JohrnyMark/mcgspro-tag-exporter/actions/workflows/build.yml)，
-选择 `main` 分支最近一次成功的构建，在 **Artifacts** 下下载 `McgsProTagExporter-windows`，解压得到 `McgsProTagExporter.exe`。
-双击运行：点「选择工程…」打开 `.MCP`，界面会显示工程版本、变量
-总数与类型分布，表格预览确认无误后点「导出 Excel / CSV」即可。
+1. 从 [Releases](https://github.com/JohrnyMark/mcgspro-tag-exporter/releases/latest) 下载 `McgsProTagExporter.exe`，双击运行。
+2. 点「选择工程…」打开 `.MCP`，核对工程版本、变量总数、类型分布和表格预览。
+3. 点「导出 Excel (.xlsx)」或「导出 CSV (.csv)」，选择保存位置。
+
 自己打包 exe 的方法见 [docs/build.md](docs/build.md)。
 
 装了 Python 也可以直接跑 GUI（标准库 tkinter，零额外依赖）：
