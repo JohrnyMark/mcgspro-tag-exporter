@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcgspro-tag-exporter"
+version = "0.1.0"
+description = "把昆仑通态 McgsPro 工程 (.MCP) 的实时数据库变量导出为 Excel/CSV 点表"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Johrny Peng" }]
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+# 纯 Python 解析后端（默认推荐，免驱动）
+pure = ["access-parser>=0.0.6"]
+# Windows ACE OLEDB 后端（需另行安装与 Python 位数匹配的 ACE 驱动）
+ace = ["pyodbc>=5.0"]
+
+[project.scripts]
+mcgspro-tags = "mcgspro_tag_exporter.cli:main"
+
+[project.gui-scripts]
+mcgspro-tags-gui = "mcgspro_tag_exporter.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

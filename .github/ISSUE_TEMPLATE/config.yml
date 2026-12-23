@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题 / 版本适配咨询
+    url: https://github.com/JohrnyMark/mcgspro-tag-exporter/discussions
+    about: 不确定是不是 Bug 时，先到 Discussions 聊聊。
